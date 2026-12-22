@@ -1,0 +1,8 @@
+{
+ "fdes_with_lsda": 151,
+ "fdes_with_catches": 0,
+ "total_call_sites": 231,
+ "catch_sites": 0,
+ "cleanup_only_sites": 88,
+ "catch_functions_sample": []
+}

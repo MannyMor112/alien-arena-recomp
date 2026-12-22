@@ -1,0 +1,21 @@
+Script started on 2026-12-10 01:46:07+00:00 [<not executed on terminal>]
+Game sub-directory: /home/opc/PortingExperiment-/projects/alien-arena/build/armrun/arena
+Created directory /home/opc/PortingExperiment-/projects/alien-arena/build/armrun/../../build/sj_x86/home/.local/share/cor-games
+User data and configuration in: /home/opc/PortingExperiment-/projects/alien-arena/build/armrun/../../build/sj_x86/home/.local/share/cor-games
+using zlib version 1.2.13
+execing default.cfg
+Could not exec config.cfg
+Could not exec profile.cfg
+======== Alien Arena Initialized ========
+
+Cannot[0m find[0m maps/nosuchmap.bsp[0m
+====[0m InitGame[0m ====[0m
+-------[0m Server[0m Initialization[0m -------[0m
+
+
+verts 0 tris 0
+
+0[0m entities[0m inhibited[0m
+ACE:[0m Loading[0m node[0m table...done.[0m
+0[0m teams[0m with[0m 0[0m entities[0m
+-------------------------------------[0m

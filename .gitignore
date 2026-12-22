@@ -1,0 +1,21 @@
+# Never commit large downloaded packages, build intermediates, toolchains, or disassembly dumps
+originals/
+build/
+tools
+ir/
+oracle/runs/
+analysis/*/insn-map.tsv
+__pycache__/
+*.pyc
+*.deb
+*.apk
+*.idsig
+*.trace
+*.png
+*.wav
+*.bmp
+*.log
+*.xz
+*.o
+*.so
+.gradle/

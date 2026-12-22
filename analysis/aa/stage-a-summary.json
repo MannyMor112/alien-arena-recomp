@@ -1,0 +1,53 @@
+{
+ "target": "aa",
+ "insns_total": 338981,
+ "insns_text": 338274,
+ "skipdata_bytes_entries": 0,
+ "x87_insns": 41,
+ "avx_insns": 0,
+ "pause_insns": 0,
+ "mid_fn_direct_jmps": 124,
+ "mid_fn_far_jmps_gt2m": 0,
+ "fde_functions": 4039,
+ "fde_bad_starts": 0,
+ "fde_outside_text": 2,
+ "uncovered_with_real_code": 1,
+ "plt_stubs_named": 232,
+ "indirect_census": {
+  ".init call register notrack=no": 1,
+  ".plt jmp plt-stub notrack=no": 231,
+  ".plt.got jmp plt-stub notrack=no": 2,
+  ".text call fnptr-array[idx] notrack=no": 5,
+  ".text call global-fnptr notrack=no": 1410,
+  ".text call got-import notrack=no": 1,
+  ".text call register notrack=no": 438,
+  ".text call struct-fnptr[base+disp] notrack=no": 1618,
+  ".text jmp fnptr-array[idx] notrack=no": 2,
+  ".text jmp global-fnptr notrack=no": 152,
+  ".text jmp pic-jump-table notrack=no": 44,
+  ".text jmp register-tailjmp notrack=no": 165,
+  ".text jmp struct-fnptr[base+disp] notrack=no": 24
+ },
+ "jump_tables": 44,
+ "jump_tables_with_cmp_bound": 44,
+ "jump_table_entries": 919,
+ "jump_tables_all_targets_ok": 44,
+ "jump_table_overlaps": [],
+ "jump_tables_truncated": [],
+ "fs_classes": {
+  "stack-protector-load": 915,
+  "stack-protector-check": 1089
+ },
+ "lock_count": 0,
+ "lock_by_mnemonic": {},
+ "lsda": {
+  "fdes_with_lsda": 151,
+  "fdes_with_catches": 0,
+  "total_call_sites": 231,
+  "catch_sites": 0,
+  "cleanup_only_sites": 88
+ },
+ "code_pointer_slots_in_data": 866,
+ "lea_rip_code_distinct": 589,
+ "estimated_ir_mb_per_copy": 106.7
+}

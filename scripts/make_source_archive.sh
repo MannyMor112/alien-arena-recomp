@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Build aa-source-build5.tar.gz: corresponding source for the Play build 5 (GPL-2.0-or-later).
+# Contains this project's sources + Android/Play project + lifted LLVM IR + image blobs,
+# third-party source tarballs (exact versions used) and the Debian Alien Arena source package.
+# Usage: bash scripts/make_source_archive.sh [output.tar.gz]
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+OUT="${1:-$ROOT/build/aa-source-build5.tar.gz}"
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+TOP="$STAGE/alien-arena-recomp-7.71.3-build5"
+mkdir -p "$TOP"/{ir/aa/c00,ir/aa/c01,blobs,third_party,debian-source,play/legal/licenses}
+
+# Project sources (same layout as the public source repository)
+cp -a README.md COPYING PROJECT_STATE.md DEVLOG.md RETRO.md imports.txt analysis oracle scripts src android "$TOP/"
+# Remove local/generated/private files from the copied tree
+rm -rf "$TOP"/android/play/{.gradle,build,keystore,keystore.properties} \
+       "$TOP"/android/play/app/build "$TOP"/android/play/aa_data/build \
+       "$TOP"/android/play/app/src/main/jniLibs \
+       "$TOP"/android/play/aa_data/src/main/assets \
+       "$TOP"/android/play/app/src/main/assets/payload.txt
+find "$TOP" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
+find "$TOP" \( -name '*.pyc' -o -name '*.o' \) -delete
+
+# Lifted LLVM IR and analysis metadata (not committed: ~100 MB text)
+for c in c00 c01; do
+  cp -a "build/ir/aa/$c/final.ll" "build/ir/aa/$c/chain.log" "build/ir/aa/$c/funclist.txt" \
+        "build/ir/aa/$c/defines.tsv" "build/ir/aa/$c/metrics-O1.json" "$TOP/ir/aa/$c/" 2>/dev/null || true
+  for f in globals-needed.txt intrinsics-needed.txt jt-labels.tsv jt-report.json merge-groups.tsv modules.tsv noreturn.txt; do
+    [ -f "build/ir/aa/$c/$f" ] && cp "build/ir/aa/$c/$f" "$TOP/ir/aa/$c/" || true
+  done
+done
+cp -a build/ir/aa/chunks.json build/ir/aa/code.bin build/ir/aa/plt-targets.tsv build/ir/aa/noreturn-fns.txt "$TOP/ir/aa/"
+cp -a build/run/img_aa.bin "$TOP/blobs/"
+
+# Third-party source tarballs (exact versions, verified by build_16k_libs.sh hashes)
+cp -a build/android/play-deps/src/*.tar.gz "$TOP/third_party/"
+# Debian Alien Arena engine source package (read-only reference + GPL source)
+cp -a build/android/play-deps/debian-source/* "$TOP/debian-source/"
+
+# Legal notices (full texts)
+cp -a android/play/legal/licenses/. "$TOP/play/legal/licenses/"
+cp -a android/play/legal/LICENSES.md android/play/legal/PRIVACY_POLICY.md "$TOP/play/legal/"
+
+# Checksums of everything except the SHA256SUMS file itself
+( cd "$TOP" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+tar -C "$STAGE" -czf "$OUT" "$(basename "$TOP")"
+echo "wrote $OUT ($(du -h "$OUT" | cut -f1), $(sha256sum "$OUT" | cut -d' ' -f1))"

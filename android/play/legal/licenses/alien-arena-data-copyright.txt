@@ -1,0 +1,85 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Contact: Raoul de Raadt <raoulderaadt@tiscali.nl>
+Source: https://svn.icculus.org/alienarena
+Files-Excluded:
+ *.dll
+ *.exe
+ *.ico
+ Tools
+ build
+ config
+ alienarena_w32.*
+ docs/dev*
+ docs/docsrc
+ docs/sha2_license.txt
+ lib_zipfiles
+ m4
+ source
+ vs2010
+ Makefile.*
+ configure
+ configure.*
+ aclocal.m4
+
+Files: *
+Comment: Only the game data files were included in this source package.
+ All binaries were excluded in the orig tarball from the upstream source.
+ Certain other file types and directories were excluded as well.
+ .
+ There is a long list of credits - ALIEN ARENA is greatly indebted to the
+ following for it's creation and completion:
+ .
+ Design:  John Diamond with input from the community at large.
+ <irritant@planetquake.com>
+ Programming:  John Diamond, Victor Luchits, Shane Bayer, Jan Rafaj, Tony
+ Jackson <tonyj@cooldark.com>, Kyle Hunter.
+ Models and skins:  John Diamond, Alex Perez, Shawn Keeth.
+ Maps:  John Diamond
+ Textures:  John Diamond
+ Sounds:  John Diamond, Sound Rangers
+ Music:  John Diamond, WhiteLipper, Wooden Productions, and SoundRangers
+ Linux Port: Shane Bayer
+ FreeBSD port: "Ale"
+ Gentoo portage: Paul Bredbury
+ Debian packaging: Andres Mejia
+ Alien Arena IRC Channel:  Astralsin
+ .
+ There are other major contributions from the community from QuakeSrc.org,
+ including MrG, Psychospaz, Jalisko, Heffo, Chayfo, Dukey, Jitspoe,
+ Knightmare, and Carbon14.  Without this wonderful group of people, and the
+ release of their accomplishments, many features would not have been possible.
+Copyright:
+ Copyright 2007-2008  COR Entertainment, LLC.
+ ALIEN ARENA and it's original content are a copyright of COR Entertainment,
+ LLC.
+ .
+ Contact:  https://martianbackup.com
+ email: irritant@planetquake.com
+License: alien-arena-data
+ It is only permissible to distribute the game data(models, maps, textures,
+ sound, etc) as a whole, and with the intention of being used with Alien
+ Arena. It is not permissible to distribute individual portions or items of
+ the game data without express consent from COR Entertainment.
+
+Files: debian/*
+Copyright:
+ Copyright 2007 Andres Mejia <mcitadel@gmail.com>
+ Copyright 2010 Michael Gilbert <michael.s.gilbert@gmail.com> 
+License: GPL-2.0-or-later
+ This program is free software; you can redistribute it and/or
+ modify it under the terms of the GNU General Public License
+ as published by the Free Software Foundation; either version 2
+ of the License, or (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+ 02110-1301, USA.
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License can be found in `/usr/share/common-licenses/GPL-2'.
