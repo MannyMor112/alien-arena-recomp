@@ -307,10 +307,12 @@ Run 5 of the skill (v0.7). First game that talks to **X11/GLX directly** (no SDL
   same upload cert via `apksigner`; local `bundletool get-size total` estimate 939.78 MB. Details:
   `android/play/release/BUILD_VERIFY.md`.
 - Source/legal/store files: `README.md`, `COPYING`, `scripts/make_source_archive.sh`, public source repo
-  `MannyMor112/alien-arena-recomp`, source archive `aa-source-build5.tar.gz` (uploaded to public release
-  `games-v1`), Play listing copy/graphics/screenshots, `PRIVACY_POLICY.md`, `LICENSES.md`, licence texts,
+  `MannyMor112/alien-arena-recomp`, source archive `aa-source-build5.tar.gz` (94,453,588 B, sha256
+  `a79aac6a6c25b47e2cd91155e6b94fe752ff898e943b0b54dd9ccb166ed42db5`, uploaded to public release `games-v1`),
+  Play listing copy/graphics/screenshots, `PRIVACY_POLICY.md`, `LICENSES.md`, licence texts,
   `PLAY_STORE_LISTING.md`, `PLAY_CHECKLIST.md`, `RELEASE_NOTES.txt`. Public pages added to `recomp-games`
-  (`alien-arena-privacy.html`, `alien-arena-licences.html`, index link).
+  (`alien-arena-privacy.html`, `alien-arena-licences.html`, index link); both pages and updated index verified
+  public HTTP 200.
 - Labels: AAB **built / verified** by automated tools only. Not uploaded to Play Console and not device-run;
   build 4 remains the current device-run sideload release. Owner action: back up upload key, complete Play
   Console setup/data-safety/content rating, upload AAB, test internal testing on the S23.

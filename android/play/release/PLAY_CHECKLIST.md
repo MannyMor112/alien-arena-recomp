@@ -146,5 +146,5 @@ The GPL-2.0-or-later engine and lifted code require corresponding source availab
 | File | Size | SHA-256 |
 |---|---:|---|
 | `alien-arena-build5.aab` | 939,299,526 B | `44b3d721f2bbb36bcf198f117603790e663383d05a0d800fa9d3b417c7698ffc` |
-| `aa-source-build5.tar.gz` | 94.5 MB | see release asset page (and `SHA256SUMS` inside) |
+| `aa-source-build5.tar.gz` | 94,453,588 B | `a79aac6a6c25b47e2cd91155e6b94fe752ff898e943b0b54dd9ccb166ed42db5` |
 | `aa-upload.jks` | 4,382 B | `48696117d6d366879636c19a1248d2f4a67a9f5e5bcb77c76ecb06b66c27dec7` |
