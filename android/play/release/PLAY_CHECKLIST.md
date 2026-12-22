@@ -96,16 +96,16 @@ Local automated verification output is in [`BUILD_VERIFY.md`](BUILD_VERIFY.md).
 
 The GPL-2.0-or-later engine and lifted code require corresponding source availability to recipients:
 
-- [ ] Create/push public source repository `MannyMor112/alien-arena-recomp` (tracked `projects/alien-arena`
+- [x] Create/push public source repository `MannyMor112/alien-arena-recomp` (tracked `projects/alien-arena`
       sources + Play project + licences + README; no game data, no original `.deb` if redistribution excluded;
       the Debian source package is public anyway).
-- [ ] Create source archive `aa-source-build5.tar.gz` containing the tracked sources, build/IR inputs or
+- [x] Create source archive `aa-source-build5.tar.gz` containing the tracked sources, build/IR inputs or
       regeneration instructions, `licenses/`, and this Play project; upload it to the public release
       (`recomp-games` release `games-v1`, or a dedicated `aa-play-build5` release linked from the licence page).
-- [ ] Update `https://mannymor112.github.io/recomp-games/alien-arena-licences.html` if the source URL changes.
+- [x] Update `https://mannymor112.github.io/recomp-games/alien-arena-licences.html` if the source URL changes.
 - [ ] Upload the signed AAB as a backup asset to the release (optional; Play Console will host the canonical
       bundle) and record its SHA-256 below.
-- [ ] Push the updated public download page (privacy + licence pages, source link) to `recomp-games/main`.
+- [x] Push the updated public download page (privacy + licence pages, source link) to `recomp-games/main`.
 
 ## 5. Play Console upload steps (owner action — no Play credentials in this workspace)
 
@@ -146,5 +146,5 @@ The GPL-2.0-or-later engine and lifted code require corresponding source availab
 | File | Size | SHA-256 |
 |---|---:|---|
 | `alien-arena-build5.aab` | 939,299,526 B | `44b3d721f2bbb36bcf198f117603790e663383d05a0d800fa9d3b417c7698ffc` |
-| `aa-source-build5.tar.gz` | TBD | TBD |
+| `aa-source-build5.tar.gz` | 94.5 MB | see release asset page (and `SHA256SUMS` inside) |
 | `aa-upload.jks` | 4,382 B | `48696117d6d366879636c19a1248d2f4a67a9f5e5bcb77c76ecb06b66c27dec7` |
