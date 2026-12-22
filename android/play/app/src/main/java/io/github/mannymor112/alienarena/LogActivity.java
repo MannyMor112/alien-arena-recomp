@@ -74,6 +74,21 @@ public class LogActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
+        final int pad = (int) (8 * getResources().getDisplayMetrics().density);
+        root.setPadding(pad, pad, pad, pad);
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int l = pad, t = pad, r = pad, bt = pad;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets in = insets.getInsets(
+                    android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
+                l += in.left; t += in.top; r += in.right; bt += in.bottom;
+            } else {
+                l += insets.getSystemWindowInsetLeft(); t += insets.getSystemWindowInsetTop();
+                r += insets.getSystemWindowInsetRight(); bt += insets.getSystemWindowInsetBottom();
+            }
+            v.setPadding(l, t, r, bt);
+            return insets;
+        });
 
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
@@ -93,6 +108,7 @@ public class LogActivity extends Activity {
         root.addView(bar);
         root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
+        root.requestApplyInsets();
 
         refreshBtn.setOnClickListener(v -> refresh());
         copyBtn.setOnClickListener(v -> {

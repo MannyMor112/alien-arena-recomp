@@ -12,7 +12,7 @@
 # Usage: bash android/play/scripts/build_16k_libs.sh
 # Re-runnable; existing installed libraries in build/android/play16k/lib are reused.
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"   # projects/alien-arena
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"   # projects/alien-arena
 cd "$ROOT"
 NDK="${ANDROID_NDK_HOME:-${NDK_ROOT:-/home/opc/.cache/apoc/android-sdk/ndk/27.2.12479018}}"
 OUT="$ROOT/build/android/play16k"
@@ -44,7 +44,7 @@ fetch libjpeg-turbo-2.1.5.tar.gz https://github.com/libjpeg-turbo/libjpeg-turbo/
     254f3642b04e309fee775123133c6464181addc150499561020312ec61c1bf7c libjpeg-turbo-2.1.5
 # gl4es is unpacked under build/third_party for scripts/build_gl4es.sh
 if [ ! -d build/third_party/gl4es-1.1.6/src ]; then
-    fetch gl4es-1.1.6.tar.gz https://github.com/ptitSeb/gl4es/archive/refs/tags/1.1.6.tar.gz \
+    fetch gl4es-1.1.6.tar.gz https://github.com/ptitSeb/gl4es/archive/refs/tags/v1.1.6.tar.gz \
         dca1d897e492a0cb163a3390f273fbd4cc7ab2367d236d93dc2b321ce108ed5c gl4es-1.1.6
     mkdir -p build/third_party
     tar xzf "$SRC/gl4es-1.1.6.tar.gz" -C build/third_party
@@ -52,7 +52,7 @@ fi
 
 COMMON=(-DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a
         -DANDROID_PLATFORM=android-29 -DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON
-        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$OUT" -DCMAKE_INSTALL_LIBDIR=lib)
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$OUT" -DCMAKE_INSTALL_LIBDIR="$OUT/lib")
 build() {
     local n=$1 outlib=$2; shift 2
     if [ -f "$OUT/lib/$outlib" ]; then echo "== $n (cached $outlib)"; return; fi

@@ -281,3 +281,36 @@ Run 5 of the skill (v0.7). First game that talks to **X11/GLX directly** (no SDL
   whole `alien-arena-data` set is inside the APK. Engine is GPL-2.0-or-later. Page credits COR
   Entertainment, the Debian packagers, contributors and fonts packages, with a takedown issue link.
 - Main-repo `aa-apk-build4` stays private; only the dedicated public repo is public.
+
+## 2026-12-22 15:25 UTC — Google Play build 5 prepared (built / verified, not uploaded or device-run)
+
+- Request: "Please prepare the files for google play for alien arena". Added Gradle/AGP 8.11.1 project in
+  `android/play/`: package `io.github.mannymor112.alienarena`, versionCode 5 / `7.71.3-build5`, minSdk 29,
+  targetSdk 36, arm64-v8a. No AndroidX; launcher/getting-started/about/log UI + in-app touch layer + vendored
+  SDL2 Java. Upload key `android/play/keystore/aa-upload.jks` (PKCS12 RSA-4096, cert SHA-256
+  `70:85:dc:80:...:2fa4`) generated locally; `keystore.properties` kept untracked.
+- Play Asset Delivery: install-time pack module `aa_data` (`packName "aa_data"`), all 4,904 files of the complete
+  Debian `alien-arena-data` + linked fonts staged (hardlinks) under `aa_data/src/main/assets/data/` by
+  `android/play/scripts/stage_inputs.sh`; base keeps `payload.txt` (payload id `000a65daaf80ca4b`, 4,904 entries).
+  Launcher reads merged `AssetManager.open("data/...")` and unpacks to app-private `files/data/` as before.
+- 16 KB page-size native libs: `android/play/scripts/build_16k_libs.sh` builds/reuses SDL2 2.30.9, gl4es 1.1.6,
+  OpenAL Soft 1.23.1, FreeType 2.13.3, libpng 1.6.43, libjpeg-turbo 2.1.5, libogg 1.3.5, libvorbis 1.3.7 + NDK
+  libc++_shared, and relinks `libalienarena.so` with `ALD=... -Wl,-z,max-page-size=16384`; all 11 libs checked
+  `PT_LOAD p_align = 0x4000`, `EM_AARCH64`. Recorded/fixed script bugs: ROOT was one `..` too high (wrote under
+  `projects/build/`), gl4es archive URL tag is `refs/tags/v1.1.6.tar.gz` (not `1.1.6`), libjpeg-turbo's bundled
+  GNUInstallDirs resolved relative `CMAKE_INSTALL_LIBDIR=lib` against the source tree -> pass absolute `$OUT/lib`.
+- Built release AAB with `./gradlew :app:bundleRelease`: `alien-arena-build5.aab`, 939,299,526 B, sha256
+  `44b3d721f2bbb36bcf198f117603790e663383d05a0d800fa9d3b417c7698ffc`; base compressed 8.8 MiB, `aa_data`
+  compressed 885.7 MiB (1,872 MiB uncompressed) -> limits: base <= 500 MB, asset pack <= 1.5 GB. `bundletool
+  1.18.2 validate` exit 0; manifest verified package/version/min/target, asset pack `install-time`, payload
+  count 4,904, all libs 16 KB aligned in AAB and generated `base-arm64_v8a.apk`; generated APK splits signed with
+  same upload cert via `apksigner`; local `bundletool get-size total` estimate 939.78 MB. Details:
+  `android/play/release/BUILD_VERIFY.md`.
+- Source/legal/store files: `README.md`, `COPYING`, `scripts/make_source_archive.sh`, public source repo
+  `MannyMor112/alien-arena-recomp`, source archive `aa-source-build5.tar.gz` (uploaded to public release
+  `games-v1`), Play listing copy/graphics/screenshots, `PRIVACY_POLICY.md`, `LICENSES.md`, licence texts,
+  `PLAY_STORE_LISTING.md`, `PLAY_CHECKLIST.md`, `RELEASE_NOTES.txt`. Public pages added to `recomp-games`
+  (`alien-arena-privacy.html`, `alien-arena-licences.html`, index link).
+- Labels: AAB **built / verified** by automated tools only. Not uploaded to Play Console and not device-run;
+  build 4 remains the current device-run sideload release. Owner action: back up upload key, complete Play
+  Console setup/data-safety/content rating, upload AAB, test internal testing on the S23.

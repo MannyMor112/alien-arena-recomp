@@ -12,16 +12,18 @@ trap 'rm -rf "$STAGE"' EXIT
 TOP="$STAGE/alien-arena-recomp-7.71.3-build5"
 mkdir -p "$TOP"/{ir/aa/c00,ir/aa/c01,blobs,third_party,debian-source,play/legal/licenses}
 
-# Project sources (same layout as the public source repository)
-cp -a README.md COPYING PROJECT_STATE.md DEVLOG.md RETRO.md imports.txt analysis oracle scripts src android "$TOP/"
-# Remove local/generated/private files from the copied tree
-rm -rf "$TOP"/android/play/{.gradle,build,keystore,keystore.properties} \
-       "$TOP"/android/play/app/build "$TOP"/android/play/aa_data/build \
-       "$TOP"/android/play/app/src/main/jniLibs \
-       "$TOP"/android/play/aa_data/src/main/assets \
-       "$TOP"/android/play/app/src/main/assets/payload.txt
-find "$TOP" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
-find "$TOP" \( -name '*.pyc' -o -name '*.o' \) -delete
+# Project sources (same layout as the public source repository), excluding local/staged files
+rsync -a \
+  --exclude 'build/' --exclude 'originals/' --exclude 'tools/' --exclude 'ir/' --exclude '.git/' \
+  --exclude '__pycache__/' --exclude '*.pyc' --exclude '*.o' \
+  --exclude 'android/play/.gradle/' --exclude 'android/play/build/' \
+  --exclude 'android/play/app/build/' --exclude 'android/play/aa_data/build/' \
+  --exclude 'android/play/keystore/' --exclude 'android/play/keystore.properties' \
+  --exclude 'android/play/app/src/main/jniLibs/' \
+  --exclude 'android/play/aa_data/src/main/assets/' \
+  --exclude 'android/play/app/src/main/assets/payload.txt' \
+  --exclude 'android/play/local.properties' \
+  README.md COPYING PROJECT_STATE.md DEVLOG.md RETRO.md imports.txt analysis oracle scripts src android "$TOP/"
 
 # Lifted LLVM IR and analysis metadata (not committed: ~100 MB text)
 for c in c00 c01; do

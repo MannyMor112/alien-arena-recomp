@@ -72,19 +72,25 @@ adb install-multiple ... # or use `bundletool install-apks`
 
 Checklist before upload:
 
-- [ ] `bundletool validate` passes (manifest, asset pack `aa_data` type `install-time`, no warnings).
-- [ ] AAB manifest: `package="io.github.mannymor112.alienarena"`, `versionCode="5"`,
+- [x] `bundletool validate` passes (manifest, asset pack `aa_data` type `install-time`, no warnings).
+- [x] AAB manifest: `package="io.github.mannymor112.alienarena"`, `versionCode="5"`,
       `versionName="7.71.3-build5"`, `minSdkVersion="29"`, `targetSdkVersion="36"`.
-- [ ] AAB contains base libs only under `base/lib/arm64-v8a/` and game files only under
-      `asset-pack-aa_data/...` (base APK stays small, well under 500 MB; pack under 1.5 GB compressed).
-- [ ] Every `.so` in the AAB has LOAD alignment `0x4000` (16 KB).
-- [ ] Base assets contain `payload.txt` with 4,904 entries; `payload.txt` id matches the pack data.
-- [ ] AAB is signed with upload key (`jarsigner -verify` / `apksigner verify --print-certs` on built APKs).
+- [x] AAB contains base libs only under `base/lib/arm64-v8a/` and game files only under
+      `aa_data/assets/data/` (base compressed 8.8 MiB, well under 500 MB; pack compressed 885.7 MiB,
+      under 1.5 GB; local `bundletool get-size` estimate 939.78 MB).
+- [x] Every `.so` in the AAB has LOAD alignment `0x4000` (16 KB), also checked in the generated
+      `base-arm64_v8a.apk`.
+- [x] Base assets contain `payload.txt` with 4,904 entries; `payload.txt` id matches the pack data
+      (`000a65daaf80ca4b`, 4,904 files in `aa_data`).
+- [x] AAB is signed with upload key (`jarsigner -verify` / `apksigner verify --print-certs` on built APKs);
+      upload-key cert SHA-256 `70:85:DC:80:64:E5:58:E7:2C:18:37:9F:74:57:20:74:E4:64:1A:D5:C9:2F:E3:91:96:B3:28:74:E2:51:2F:A4`.
 - [ ] Install from the AAB (not the old sideload APK) on a physical device: first-run unpack shows
       "Ready. Tap Play.", game reaches the main menu, **Practice offline** plays on a map against bots,
       touch controls and launcher options work.
 - [ ] Confirm **About & licences** opens and links are reachable.
-- [ ] Do not commit the AAB/APK binaries or game data to git (release assets only).
+- [x] Do not commit the AAB/APK binaries or game data to git (release assets only).
+
+Local automated verification output is in [`BUILD_VERIFY.md`](BUILD_VERIFY.md).
 
 ## 4. Publish GPL/source and public pages before production
 
@@ -139,6 +145,6 @@ The GPL-2.0-or-later engine and lifted code require corresponding source availab
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `alien-arena-build5.aab` | TBD | TBD |
+| `alien-arena-build5.aab` | 939,299,526 B | `44b3d721f2bbb36bcf198f117603790e663383d05a0d800fa9d3b417c7698ffc` |
 | `aa-source-build5.tar.gz` | TBD | TBD |
-| `aa-upload.jks` | TBD | TBD |
+| `aa-upload.jks` | 4,382 B | `48696117d6d366879636c19a1248d2f4a67a9f5e5bcb77c76ecb06b66c27dec7` |

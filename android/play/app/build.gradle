@@ -53,9 +53,10 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
 
-    androidResources {
-        // Game data lives in the aa_data install-time asset pack. Already-compressed
-        // formats stay uncompressed there to avoid pointless double compression.
-        noCompress += ['tga', 'jpg', 'jpeg', 'png', 'ogg', 'gz', 'pk3', 'zip']
+    packagingOptions {
+        jniLibs {
+            // Uncompressed 16 KB-aligned libs (AGP default) are map-loaded on Android 15+;
+            // no extractNativeLibs / useLegacyPackaging override is needed.
+        }
     }
 }

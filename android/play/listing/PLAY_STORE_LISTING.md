@@ -44,7 +44,7 @@ See `listing/descriptions/full-description.txt` (copy verbatim into Play Console
 
 | Asset | Play requirement | File |
 |---|---|---|
-| App icon | 512 × 512 px, 32-bit PNG, no transparency | `listing/icon-512.png` |
+| App icon | 512 × 512 px, 32-bit RGBA PNG | `listing/icon-512.png` |
 | Feature graphic | 1024 × 500 px, PNG/JPEG, no transparency | `listing/feature-graphic-1024x500.png` |
 | Phone screenshots | 2–8, 16:9 or 9:16, 320–3840 px | `listing/screenshots/` (4 × 1920 × 1080 PNG) |
 | 7-inch / 10-inch tablet screenshots | optional but recommended | reuse the same 16:9 screenshots |
