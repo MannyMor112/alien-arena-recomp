@@ -60,9 +60,21 @@ public class AAActivity extends SDLActivity {
             String[] v = {"fnt_menu_size", "fnt_game_size", "fnt_console_size", "fnt_center_size"};
             for (int k = 0; k < 4; k++) { a.add("+set"); a.add(v[k]); a.add(String.valueOf(Math.round(surfH / d[k]))); }
         }
+        // Damage effects: the game's "pain distortion fx" (Options > Video) defaults to on and hides the view for about a second
+        // per hit. First start only: default it to off (= light tint, src/gl_thunks.c); after that config.cfg decides.
+        if (!configHas("cl_paindist")) { a.add("+set"); a.add("cl_paindist"); a.add("0"); }
         String extra = i != null ? i.getStringExtra("args") : null;
         if (extra != null && !extra.isEmpty()) for (String s : extra.split(" ")) a.add(s);
         return a.toArray(new String[0]);
+    }
+
+    /** true if the game's saved config.cfg already contains this cvar */
+    boolean configHas(String cvar) {
+        try (BufferedReader br = new BufferedReader(new FileReader(new File(getFilesDir(), ".local/share/cor-games/arena/config.cfg")))) {
+            String l;
+            while ((l = br.readLine()) != null) if (l.startsWith("set " + cvar + " ")) return true;
+        } catch (java.io.IOException ignored) { }
+        return false;
     }
 
     float lookSpeed() { Intent i = getIntent(); return i != null ? i.getFloatExtra("look", 2.0f) : 2.0f; }
@@ -146,6 +158,10 @@ public class AAActivity extends SDLActivity {
         mLayout.setBackgroundColor(Color.BLACK);
         touch = new TouchLayer(this);
         mLayout.addView(touch, new RelativeLayout.LayoutParams(-1, -1));
+        // targetSdk 36 on Android 16+: KEYCODE_BACK is no longer delivered, and without a callback Back would close the game
+        if (Build.VERSION.SDK_INT >= 33)
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::backAsEscape);
     }
 
     boolean kbdShown;
@@ -159,13 +175,16 @@ public class AAActivity extends SDLActivity {
         }
     }
 
+    /** Android Back = Escape (game menu) */
+    void backAsEscape() {
+        nativeInput(0, 0xff1b, 1);
+        ui.postDelayed(() -> nativeInput(0, 0xff1b, 0), 80);
+    }
+
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {      // Android Back = Escape (game menu)
-            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
-                nativeInput(0, 0xff1b, 1);
-                ui.postDelayed(() -> nativeInput(0, 0xff1b, 0), 80);
-            }
+        if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {      // Android 15 and older; newer: OnBackInvokedCallback in onCreate
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) backAsEscape();
             return true;
         }
         return super.dispatchKeyEvent(e);

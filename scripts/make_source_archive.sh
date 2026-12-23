@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-# Build aa-source-build5.tar.gz: corresponding source for the Play build 5 (GPL-2.0-or-later).
+# Build aa-source-buildN.tar.gz: corresponding source for Play build N (GPL-2.0-or-later).
 # Contains this project's sources + Android/Play project + lifted LLVM IR + image blobs,
 # third-party source tarballs (exact versions used) and the Debian Alien Arena source package.
 # Usage: bash scripts/make_source_archive.sh [output.tar.gz]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-OUT="${1:-$ROOT/build/aa-source-build5.tar.gz}"
+N=$(sed -n 's/^ *versionCode *=* *\([0-9]*\).*/\1/p' android/play/app/build.gradle)
+[ -n "$N" ] || { echo "no versionCode in build.gradle" >&2; exit 1; }
+OUT="${1:-$ROOT/build/aa-source-build$N.tar.gz}"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-TOP="$STAGE/alien-arena-recomp-7.71.3-build5"
+TOP="$STAGE/alien-arena-recomp-7.71.3-build$N"
 mkdir -p "$TOP"/{ir/aa/c00,ir/aa/c01,blobs,third_party,debian-source,play/legal/licenses}
 
 # Project sources (same layout as the public source repository), excluding local/staged files

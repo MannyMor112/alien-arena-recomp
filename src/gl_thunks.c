@@ -6,6 +6,7 @@
 #include "cd_rt.h"
 #include "gen/gl_registry_gen.h"
 #include <dlfcn.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -240,6 +241,36 @@ typedef void (*att_t)(unsigned, unsigned); static att_t r_att;
 static void w_att(unsigned p, unsigned sh) { cd_log("attach prog %u <- shader %u", p, sh); r_att(p, sh); }
 static void w_end(void) { uint64_t ra = *(uint64_t *)(uintptr_t)rsp; r_end(); probe_after("glEnd", ra); }
 
+/* ---- damage tint ("I can't see when I get shot") ----
+ * R_Flash draws a full-screen quad with qglColor4fv(v_blend). The server sets it to (1, k, k) with alpha 0.2..0.6 per hit
+ * (red = health, white = armour) and it takes about a second to fade; while it is up the game also re-triggers "pain
+ * distortion fx" (cl_paindist: blood ring + a blur that halves green and blue). The in-game option only controls the
+ * second part. Here the option controls both: cl_paindist on = the original look, off = tint at AA_TINT_LIGHT strength.
+ * Water, slime, lava, power-up and pickup tints have other colours and stay as they are. */
+#define AA_IMG 0x2000000000ULL
+#define AA_VMA_V_BLEND 0x5622520ULL        /* float v_blend[4] */
+#define AA_VMA_CL_PAINDIST 0x41893e0ULL    /* cvar_t *cl_paindist; cvar_t.integer at +0x30 */
+#define AA_TINT_LIGHT 0.3f
+typedef void (*c4fv_t)(const float *); static c4fv_t r_c4fv;
+int aa_light_damage_tint(const float *v, float out[4]) {
+    memcpy(out, v, 4 * sizeof(float));
+    if (v[0] < 0.7f || v[1] - v[2] > 0.15f || v[2] - v[1] > 0.15f) return 0;
+    out[3] = v[3] * AA_TINT_LIGHT;
+    return 1;
+}
+static void w_c4fv(const float *v) {
+    if ((uint64_t)(uintptr_t)v == AA_IMG + AA_VMA_V_BLEND) {
+        const char *cv = *(const char *const *)(uintptr_t)(AA_IMG + AA_VMA_CL_PAINDIST);
+        float t[4];
+        if (cv && *(const int *)(cv + 0x30) == 0 && aa_light_damage_tint(v, t)) {
+            if (cd_env_on("RECOMP_TINT_TRACE")) cd_log("tint: f%ld (%.2f %.2f %.2f) alpha %.2f -> %.2f", aa_frame_no(), v[0], v[1], v[2], v[3], t[3]);
+            r_c4fv(t); return;
+        }
+        if (cd_env_on("RECOMP_TINT_TRACE")) cd_log("tint: f%ld (%.2f %.2f %.2f) alpha %.2f unchanged", aa_frame_no(), v[0], v[1], v[2], v[3]);
+    }
+    r_c4fv(v);
+}
+
 void *aa_gl_proc(const char *name) {
     if (!name) return 0;
     if (getenv("RECOMP_GL_DRAWPROBE") && !aa_desktop_gl()) {
@@ -268,6 +299,7 @@ void *aa_gl_proc(const char *name) {
     }
     if (!strcmp(name, "glUniformMatrix3x4fv") || !strcmp(name, "glUniformMatrix3x4fvARB"))
         return thunk_for(name, (void *)aa_glUniformMatrix3x4fv);
+    if (!strcmp(name, "glColor4fv")) { r_c4fv = (c4fv_t)gl4es_GetProcAddress(name); return thunk_for(name, (void *)w_c4fv); }
     void *real = gl4es_GetProcAddress(name);
     if (!real && cd_env_on("RECOMP_IMPTRACE")) cd_log("gl: %s not provided by gl4es", name);
     return thunk_for(name, real);

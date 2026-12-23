@@ -109,6 +109,7 @@ public class LauncherActivity extends Activity {
             + "ESC (menu), SCORE, KBD (keyboard, e.g. for the console or player name). Android Back = Esc.\n"
             + "In menus ESC / KBD / CON sit on the right edge. UI size = menu and HUD text size; Look speed = touch look sensitivity\n"
             + "(the game's own Options > Input > mouse speed multiplies it). Lower Resolution also makes the UI larger.\n"
+            + "Hit effects: Options > Video > pain distortion fx. Off (default) = light tint, on = the original full-screen effect.\n"
             + "Practice offline = local game against bots. Online play is not supported in this build.\n"
             + "About & licences = credits, GPL source offer, data licence and privacy information.");
         root.addView(help);

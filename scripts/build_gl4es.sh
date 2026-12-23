@@ -50,6 +50,7 @@ python3 "$ROOT/scripts/gl4es_patch8.py" "$SRC"
 python3 "$ROOT/scripts/gl4es_patch7.py" "$SRC"
 python3 "$ROOT/scripts/gl4es_patch9.py" "$SRC"
 python3 "$ROOT/scripts/gl4es_patch10.py" "$SRC"
+python3 "$ROOT/scripts/gl4es_patch11.py" "$SRC"
 FILES=$(sed -n '/LOCAL_SRC_FILES/,/^$/p' "$SRC/Android.mk" | grep -oE 'src/[^ ]+\.c')
 DEFS="-DNOX11 -DEGL_NO_X11 -DNO_GBM -DDEFAULT_ES=2 -DNO_INIT_CONSTRUCTOR"
 CF="-O2 -g -fPIC -std=gnu99 -funwind-tables -fvisibility=hidden -Wno-typedef-redefinition -Wno-dangling-else -w -I$SRC/include"

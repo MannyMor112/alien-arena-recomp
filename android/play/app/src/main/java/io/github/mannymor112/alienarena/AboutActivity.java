@@ -67,7 +67,7 @@ public class AboutActivity extends Activity {
             + "GPL SOURCE OFFER\n"
             + "The Alien Arena engine is free software licensed under the GNU General Public License, version 2 or later "
             + "(GPL-2.0-or-later). The recompilation runtime, lifted ARM64 code, gl4es patches and Android project are "
-            + "provided under the same GPL-2.0-or-later terms. Corresponding source for this build (build 5):\n"
+            + "provided under the same GPL-2.0-or-later terms. Corresponding source for this build (aa-source-build" + buildNumber() + ".tar.gz):\n"
             + LICENCES_URL + "\n" + SOURCE_URL + "\n\n"
             + "THIRD-PARTY LIBRARIES\n"
             + "SDL2 2.30.9 (zlib licence); OpenAL Soft 1.23.1 (LGPL-2.0-or-later); gl4es 1.1.6 (MIT); "
@@ -88,5 +88,14 @@ public class AboutActivity extends Activity {
         sv.addView(root);
         setContentView(sv);
         root.requestApplyInsets();
+    }
+
+    /** Read from the package, so the source offer always names the archive of the installed build. */
+    private String buildNumber() {
+        try {
+            return String.valueOf(getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode());
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return "?";
+        }
     }
 }

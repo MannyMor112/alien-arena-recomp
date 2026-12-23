@@ -1,6 +1,6 @@
 # PROJECT_STATE: Alien Arena 7.71.3 -> ARM64 Linux -> Android (Galaxy S23)
 
-Skill version used: 0.7. Updated: 2026-12-22 15:25 UTC. Run 5 of the skill: first game with **raw X11/GLX + desktop
+Skill version used: 0.7. Updated: 2026-12-23. Run 5 of the skill: first game with **raw X11/GLX + desktop
 OpenGL 1.x/2.x (GLSL 1.20 with fixed-function built-ins)**, i.e. the "avoid / unproven" column of references/11.
 
 **Ground rule (AGENTS.md rule 1): port the shipped binary (`originals/extracted/usr/lib/games/alien-arena/alienarena`),
@@ -21,13 +21,15 @@ never compile Alien Arena source.** Upstream source (`build/upstream/`, Debian o
 | C++ runtime | native (libstdc++ host / libc++ Android) | only new/delete/typeinfo vtables, no catch (rule 11 not needed) |
 | setjmp/longjmp | real: `pass_eh` wraps the 2 `_setjmp` callers; longjmp -> interpreter continuation | Quake `Com_Error(ERR_DROP)` |
 | Windowing/input | `src/aa_x11.c`: Xlib + XF86VidMode + GLX implemented on native SDL2 | binary talks X11 directly |
-| GL | dlopen("libGL.so.1") -> virtual handle; dlsym -> THUNK slots -> **gl4es 1.1.6** (10 patches) -> GLES2 | no GLES backend in the game |
+| GL | dlopen("libGL.so.1") -> virtual handle; dlsym -> THUNK slots -> **gl4es 1.1.6** (11 patches) -> GLES2 | no GLES backend in the game |
 | Shaders | exact rewrites of the binary's GLSL in a glShaderSource wrapper (`src/gl_thunks.c`) | GLSL 1.20 -> ES gaps |
 | Audio | dlopen("libopenal.so.1") -> native openal-soft (Android: OpenSL backend) | qal design |
 | Network | curl offline (404), UDP sockets native (LAN untested) | |
 | Android model | in-app `.so` under SDLActivity, `:game` process, B = 0x2000000000 | rule 8 / 11 s2 |
 | Delivery | Public Android build 4 in `MannyMor112/recomp-games` release `games-v1` (download page https://mannymor112.github.io/recomp-games/); main-repo prerelease asset `aa-apk-buildN` stays private. Debian copyright permits redistributing the data as a whole for use with Alien Arena. |
-| Google Play build 5 | Permanent ID `io.github.mannymor112.alienarena`, versionCode 5 / `7.71.3-build5`, minSdk 29, targetSdk 36, arm64-v8a; release-signed AAB under `android/play/` with install-time Play Asset Delivery pack `aa_data` (4,904 files, 1,872 MiB uncompressed, 885.7 MiB compressed). All 11 native libs rebuilt/relinked with `PT_LOAD p_align = 0x4000` (16 KB). Prepared 2026-12-22; not uploaded or device-run. |
+| Google Play build 6 | `io.github.mannymor112.alienarena`, versionCode 6 / `7.71.3-build6`, minSdk 29, targetSdk 36, arm64-v8a; AAB `build/android/play/alien-arena-build6.aab` with install-time pack `aa_data`; **built**, bundle gates PASS, G7 2/2 from the bundle. Not uploaded, not device-run. **Build 5 is withdrawn**: no JNI exports for its package. See `android/play/release/BUILD_VERIFY.md` |
+| Hit effect | `cl_paindist` defaults to 0 on Android; `src/gl_thunks.c` then also multiplies the damage tint by 0.3. Option on = original look | owner could not see while being shot |
+| Settings | lifted `CL_WriteConfiguration` is called when the app goes to the background | the game writes config only on a clean quit |
 
 ## Gates
 | Gate | Status | Label | Evidence |

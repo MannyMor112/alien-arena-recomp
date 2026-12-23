@@ -14,7 +14,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"   # projects/alien-arena
 cd "$ROOT"
-NDK="${ANDROID_NDK_HOME:-${NDK_ROOT:-/home/opc/.cache/apoc/android-sdk/ndk/27.2.12479018}}"
+NDK="${ANDROID_NDK_HOME:-${NDK_ROOT:-$HOME/.cache/apoc/android-sdk/ndk/27.2.12479018}}"
 OUT="$ROOT/build/android/play16k"
 SRC="$ROOT/build/android/play-deps/src"
 BLD="$ROOT/build/android/play-deps/build"

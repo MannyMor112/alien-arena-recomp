@@ -7,7 +7,7 @@ GL_NEAREST_MIPMAP_LINEAR) -> explosion "heat wave" distortion drew black squares
 Fix: when max_level == 0 (and base_level <= 0) drop the mipmap part of the min filter. Idempotent."""
 import sys
 p = sys.argv[1] + "/src/gl/texture_params.c"; s = open(p).read()
-if "/* recomp patch 6 */" in s:
+if "recomp patch 6" in s:
     print("gl4es patch 6: already applied"); sys.exit(0)
 a = "    || (texture->compressed && (texture->mipmap_auto==0))) {"
 assert s.count(a) == 1, "anchor"

@@ -1,10 +1,8 @@
-Alien Arena 7.71.3 — first Google Play build (build 5)
+First release (build 6): unofficial ARM64 recompilation of Alien Arena 7.71.3 with the complete original data.
 
-• Unofficial ARM64 recompilation of Alien Arena 7.71.3 with the complete original game data.
-• Offline practice matches against bots in the game's arena maps.
-• Touch controls: move/look halves, FIRE, ALT, JUMP, DUCK, WPN, ESC, SCORE, CON and KBD; Back = Esc.
-• Launcher options for resolution, menu/HUD size and touch look speed.
-• New About & licences screen with credits, data licence, GPL source offer and privacy policy.
-• No ads, no purchases, no account, no analytics.
-• Android 10+ (ARM64 only). About 4 GB free storage needed on first launch while game data is unpacked.
-• Online multiplayer is not supported in this build.
+• Offline practice against bots, with touch controls
+• Lighter hit effect, so you can see while being shot (original look: "pain distortion fx" in the options)
+• In-game settings are saved when you leave the app
+• No ads, purchases, account or analytics
+
+Needs about 4 GB free on first launch while the data is unpacked. No online multiplayer.

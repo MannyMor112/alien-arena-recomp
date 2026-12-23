@@ -6,7 +6,7 @@ from the default framebuffer). Alien Arena binds its distortion texture on unit 
 effect then sampled texture 0 -> black squares / black screen at explosions. Use bound[0][ENABLED_TEX2D]."""
 import sys
 p = sys.argv[1] + "/src/gl/framebuffers.c"; s = open(p).read()
-if "/* recomp patch 10 */" in s:
+if "recomp patch 10" in s:
     print("gl4es patch 10: already applied"); sys.exit(0)
 a = "glstate->texture.bound[ENABLED_TEX2D][0];"
 n = s.count(a); assert n == 2, ("anchor", n)

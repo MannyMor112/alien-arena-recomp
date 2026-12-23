@@ -7,7 +7,7 @@ was black (Alien Arena bloom input + explosion distortion = black squares/screen
 on the (bound) temporary texture right after the copy. Idempotent."""
 import sys
 p = sys.argv[1] + "/src/gl/framebuffers.c"; s = open(p).read()
-if "/* recomp patch 9 */" in s:
+if "recomp patch 9" in s:
     print("gl4es patch 9: already applied"); sys.exit(0)
 a = "        gl4es_glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, srcX0, srcY0, srcX1-srcX0, srcY1-srcY0, 0);\n"
 assert s.count(a) == 1, "anchor"

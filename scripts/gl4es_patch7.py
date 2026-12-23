@@ -6,7 +6,7 @@ glBlitFramebuffer from the default framebuffer creates a temporary texture that 
 explosion "heat wave" distortion = black squares / black screen). Record the level-0 size like glTexImage2D does."""
 import sys
 p = sys.argv[1] + "/src/gl/texture_read.c"; s = open(p).read()
-if "/* recomp patch 7 */" in s:
+if "recomp patch 7" in s:
     print("gl4es patch 7: already applied"); sys.exit(0)
 a = "        LOAD_GLES(glCopyTexImage2D);\n        gles_glCopyTexImage2D(target, level, fmt, x, y, width, height, border);\n"
 assert s.count(a) == 1, "anchor"

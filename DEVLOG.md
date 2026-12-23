@@ -316,3 +316,20 @@ Run 5 of the skill (v0.7). First game that talks to **X11/GLX directly** (no SDL
 - Labels: AAB **built / verified** by automated tools only. Not uploaded to Play Console and not device-run;
   build 4 remains the current device-run sideload release. Owner action: back up upload key, complete Play
   Console setup/data-safety/content rating, upload AAB, test internal testing on the S23.
+
+## 2026-12-23 Build 6: hit effect, settings, Play bundle, skill v0.13
+- **Owner report (build 4, device-run):** black square gone; the screen is covered red/black when shot. Cause: the original's own effect. `R_Flash`
+  draws a full-screen tint (alpha 0.2-0.6) that starts again with every hit and also starts `cl_paindist` (blood ring + blur). Bug class A42.
+- **Corrections to my earlier answer:** the tint lasts about a second per hard hit, not 0.2 s; and the in-game option was *not* kept, because the
+  game writes `config.cfg` only on a clean quit (A41).
+- **Fix:** with `cl_paindist` 0 (new Android default when the config lacks it) damage colours in `glColor4fv` get alpha x 0.3 (`src/gl_thunks.c`).
+  Functionally tested on Linux (llvmpipe): 0.47 becomes 0.14 and fades; option on: 0.47 unchanged. Failed idea: an alpha floor of 0.12 made the fade jump up; removed.
+- **Settings:** saved on `SDL_APP_WILLENTERBACKGROUND`. Functionally tested on Linux: background event, `kill -9`, restart, value kept.
+- **gl4es patch 11** (`glGenerateMipmap` on a MAX_LEVEL 0 framebuffer texture): no black square at the first explosion (Linux). Patch 9's guard never matched, so
+  it had been applied 4 times; guards fixed, tree rebuilt from the tarball (T33).
+- **Build 5 bundle withdrawn:** JNI exports only for `org.recomp.aa` (A39). New `android/play/scripts/verify_bundle.sh`; it fails build 5 and passes build 6.
+- **Back = Esc** on Android 16 through `OnBackInvokedCallback` (A40): built only.
+- First build 6 attempt stopped on purpose: the About screen still named the build 5 source archive. It now reads the version from the package (T36).
+- **Bundle:** 939,306,331 B, sha256 `2da23676d8b8bac6d5f21823f5b6b1a07ee39619693ab5789807aa6cdd6b437a`. Gates PASS, G7 2/2 PASS (executed). Not device-run, not uploaded.
+- Skill: public repo v0.13 (reference 17, 11 s10, 15 bug classes, `kit/android-play/`).
+- Next: owner runs build 6 on the phone, then uploads to internal testing.

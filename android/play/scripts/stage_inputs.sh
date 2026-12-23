@@ -95,4 +95,9 @@ for f in sorted(os.listdir(d)):
     bad |= not ok
 if bad: sys.exit(1)
 PY
+echo "== JNI gate: every Java native method has an exported symbol for this app's package"
+python3 "$ROOT/android/check_jni.py" "$JNI" "$PLAY/app/src/main/java" --allow \
+    HIDDeviceManager.HIDDeviceRegisterCallback HIDDeviceManager.HIDDeviceReleaseCallback HIDDeviceManager.HIDDeviceConnected \
+    HIDDeviceManager.HIDDeviceOpenPending HIDDeviceManager.HIDDeviceOpenResult HIDDeviceManager.HIDDeviceDisconnected \
+    HIDDeviceManager.HIDDeviceInputReport HIDDeviceManager.HIDDeviceFeatureReport
 echo "stage_inputs: OK"

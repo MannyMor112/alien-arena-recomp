@@ -8,8 +8,8 @@ All text is UTF-8 plain text; files are in `listing/` and `listing/descriptions/
 |---|---|
 | App name (max 30 chars) | **Alien Arena: Offline FPS** (24 chars) |
 | Package / application ID | `io.github.mannymor112.alienarena` (permanent) |
-| Version name | `7.71.3-build5` |
-| Version code | `5` |
+| Version name | `7.71.3-build6` |
+| Version code | `6` |
 | Category | **Games → Action** (tags: FPS, Shooter, Action, Offline) |
 | Price | Free |
 | Ads | **No** |
