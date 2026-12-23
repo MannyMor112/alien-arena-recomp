@@ -1,7 +1,7 @@
 # Alien Arena (ARM64 fan recompilation) — Privacy Policy
 
 **Effective date:** 22 December 2026  
-**App:** Alien Arena (package `io.github.mannymor112.alienarena`)  
+**App:** Alien Arena (package `alien.arena`)  
 **Developer:** MannyMor112 (independent fan project)  
 **Contact:** https://github.com/MannyMor112/recomp-games/issues
 

@@ -1,4 +1,4 @@
-First release (build 6): unofficial ARM64 recompilation of Alien Arena 7.71.3 with the complete original data.
+First release (build 7): unofficial ARM64 recompilation of Alien Arena 7.71.3 with the complete original data.
 
 • Offline practice against bots, with touch controls
 • Lighter hit effect, so you can see while being shot (original look: "pain distortion fx" in the options)

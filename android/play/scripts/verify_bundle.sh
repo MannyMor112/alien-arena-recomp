@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Gates for a finished Play bundle; every check reads the .aab itself, not the build tree.
-# Usage: BUNDLETOOL=bundletool.jar bash android/play/scripts/verify_bundle.sh FILE.aab EXPECTED_VERSION_CODE
+# Usage: BUNDLETOOL=bundletool.jar bash android/play/scripts/verify_bundle.sh FILE.aab EXPECTED_VERSION_CODE [EXPECTED_APP_ID]
 #  1 bundletool validate   2 manifest (version, target 36, not debuggable)   3 upload-key signature
 #  4 native libs: aarch64, 16 KB LOAD alignment   5 JNI: every native method of the app's Java has an export IN THE BUNDLE
 #  6 game data complete vs payload.txt   7 sizes vs Play limits
 set -euo pipefail
-AAB=$(readlink -f "$1"); VC=$2; PLAY="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$PLAY/../.." && pwd)"
+AAB=$(readlink -f "$1"); VC=$2; ID=${3:-$(sed -n "s/^ *applicationId *'\([^']*\)'.*/\1/p" "$(dirname "$0")/../app/build.gradle")}; PLAY="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$PLAY/../.." && pwd)"
 BT=(java -Xmx1500m -jar "${BUNDLETOOL:?path to bundletool jar}"); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 fail=0; ok() { echo "PASS $1"; }; bad() { echo "FAIL $1"; fail=1; }
 ( "${BT[@]}" validate --bundle="$AAB" > "$T/validate.txt" 2>&1 && echo ok > "$T/validate.rc" ) || true &
@@ -15,6 +15,7 @@ keytool -printcert -jarfile "$AAB" > "$T/cert.txt" 2>&1 || true
 wait
 [ -f "$T/validate.rc" ] && ok "bundletool validate" || { bad "bundletool validate"; tail -5 "$T/validate.txt"; }
 grep -o 'package="[^"]*"\|android:versionCode="[^"]*"\|android:versionName="[^"]*"\|android:minSdkVersion="[^"]*"\|android:targetSdkVersion="[^"]*"' "$T/m.xml" | tr '\n' ' '; echo
+grep -q " package=\"$ID\"" "$T/m.xml" && ok "app ID $ID" || bad "app ID (want $ID)"
 grep -q "android:versionCode=\"$VC\"" "$T/m.xml" && grep -q 'android:targetSdkVersion="36"' "$T/m.xml" && ! grep -q 'debuggable="true"' "$T/m.xml" && ok manifest || bad manifest
 grep -q "jar verified" "$T/sig.txt" && ok "signed: $(grep -m1 'SHA256:' "$T/cert.txt" | tr -d ' \t')" || bad signature
 unzip -q "$AAB" 'base/lib/*' base/assets/payload.txt -d "$T"

@@ -1,7 +1,7 @@
 # Alien Arena 7.71.3 (ARM64 fan recompilation) — Credits, licences and source offer
 
-This document lists the provenance and licences of the components in the Google Play build 6
-(`io.github.mannymor112.alienarena`, versionCode 6, versionName `7.71.3-build6`).
+This document lists the provenance and licences of the components in the Google Play build 7
+(`alien.arena`, versionCode 7, versionName `7.71.3-build7`).
 Full licence texts are in [`licenses/`](licenses/).
 
 ## 1. Alien Arena game and data
@@ -57,7 +57,7 @@ COR Entertainment, LLC. All trademarks and trade names belong to their respectiv
 The recompilation runtime, lifted ARM64 code (derived from the GPL-2.0-or-later game binary), gl4es patches,
 and Android/Play project are distributed under **GPL-2.0-or-later**, matching the engine.
 
-**Corresponding source for build 6:**
+**Corresponding source for build 7:**
 
 - Source and build instructions: https://github.com/MannyMor112/alien-arena-recomp
 - Source archive and release assets: https://github.com/MannyMor112/recomp-games/releases/tag/games-v1

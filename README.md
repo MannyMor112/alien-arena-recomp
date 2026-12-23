@@ -6,10 +6,10 @@ recompiler — Alien Arena's C source is not compiled into the app (it is used o
 optional desktop x86 reference).
 
 - Public download page: <https://mannymor112.github.io/recomp-games/>
-- Play-ready project: [`android/play/`](android/play/) (Google Play build 6, `io.github.mannymor112.alienarena`)
+- Play-ready project: [`android/play/`](android/play/) (Google Play build 7, `alien.arena`)
 - Privacy policy: <https://mannymor112.github.io/recomp-games/alien-arena-privacy.html>
 - Credits, licences and GPL source offer: <https://mannymor112.github.io/recomp-games/alien-arena-licences.html>
-- **Corresponding source archive for build 6:** `aa-source-build6.tar.gz` on
+- **Corresponding source archive for build 7:** `aa-source-build7.tar.gz` on
   <https://github.com/MannyMor112/recomp-games/releases/tag/games-v1>
 
 ## Licence

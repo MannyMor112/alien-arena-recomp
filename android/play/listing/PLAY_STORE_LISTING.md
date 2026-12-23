@@ -7,9 +7,9 @@ All text is UTF-8 plain text; files are in `listing/` and `listing/descriptions/
 | Field | Value |
 |---|---|
 | App name (max 30 chars) | **Alien Arena: Offline FPS** (24 chars) |
-| Package / application ID | `io.github.mannymor112.alienarena` (permanent) |
-| Version name | `7.71.3-build6` |
-| Version code | `6` |
+| Package / application ID | `alien.arena` (permanent) |
+| Version name | `7.71.3-build7` |
+| Version code | `7` |
 | Category | **Games → Action** (tags: FPS, Shooter, Action, Offline) |
 | Price | Free |
 | Ads | **No** |
@@ -68,7 +68,7 @@ Notes:
 
 - [ ] Create the app with name **Alien Arena: Offline FPS**, default language English (US), **Free**,
       **App** (not game? choose **Game**).
-- [ ] Package name `io.github.mannymor112.alienarena` is verified automatically from the uploaded AAB.
+- [ ] Package name `alien.arena` is verified automatically from the uploaded AAB.
 - [ ] Set category **Games → Action**; tags FPS / Shooter / Action / Offline.
 - [ ] Add store listing copy, icon, feature graphic, and 4 phone screenshots.
 - [ ] Paste privacy policy URL (`https://mannymor112.github.io/recomp-games/alien-arena-privacy.html`).

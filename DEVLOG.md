@@ -333,3 +333,22 @@ Run 5 of the skill (v0.7). First game that talks to **X11/GLX directly** (no SDL
 - **Bundle:** 939,306,331 B, sha256 `2da23676d8b8bac6d5f21823f5b6b1a07ee39619693ab5789807aa6cdd6b437a`. Gates PASS, G7 2/2 PASS (executed). Not device-run, not uploaded.
 - Skill: public repo v0.13 (reference 17, 11 s10, 15 bug classes, `kit/android-play/`).
 - Next: owner runs build 6 on the phone, then uploads to internal testing.
+
+### Delivery of build 6
+- Private prerelease `aa-apk-build6`: `alien-arena-recomp-build6.apk` (950,572,530 B, sha256 `1fe77134...ad1cd9`; universal APK from the bundle, data recompressed,
+  signed with the upload key) and the `.aab`. Both downloaded back identical. G7 on this APK: 2/2 PASS (executed). Not device-run.
+- Public: `aa-source-build6.tar.gz` (sha256 `7bc3e560...d86556`) in `recomp-games` `games-v1`, licence page and source repo updated.
+- The build 5 bundle was renamed to `alien-arena-build5-BROKEN-do-not-upload.aab`.
+
+## 2026-12-23 Build 6 device result and public download
+- **device-run** (owner, S23): "Works really well". General report; the hit effect, saved settings and Back key were not reported one by one.
+- On the owner's request the build 6 APK is public in `recomp-games` `games-v1`; links updated on the download page and on the skill page. Build 4's asset stays online for old links.
+- Next: Play internal testing.
+
+## 2026-12-23 Build 7: app ID `alien.arena`
+- Owner asked for the app ID `alien.arena`. No public Play listing uses it (HTTP 404; a reserved or unpublished ID would not show).
+- Only `applicationId` and the version changed. The Java namespace stays `io.github.mannymor112.alienarena`, so the JNI exports still match (A39).
+- `verify_bundle.sh` now checks the app ID too. Bundle sha256 `3580de5e50feb6267dc1b0ff58541f8e8f26c237fa38a9790e7d939f7e484200`: gates PASS (built).
+- First APK attempt failed with a full disk; removed my local build 4 APK and build 6 bundle (identical copies are in the releases).
+- G7 on the bundle and on the APK: 2/2 PASS each (executed). Private prerelease `aa-apk-build7`: APK sha256 `a66d2c1a...56f8fd` and the `.aab`, both downloaded back identical.
+- Public: `aa-source-build7.tar.gz`, privacy and licence pages name `alien.arena`. The public APK stays build 6 until the owner has run build 7. Not device-run, not uploaded.
